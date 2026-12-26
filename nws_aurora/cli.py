@@ -1,4 +1,5 @@
 import json
+
 import click
 
 from nws_aurora import get_forecast, get_grid, get_images, get_latest_image
@@ -10,7 +11,6 @@ def cmd():
     A command-line interface for downloading forecast data for Aurora Borealis and Aurora Australis
     from the National Weather Service
     """
-    pass
 
 
 @cmd.command(help="Ovation model images from the last 24 hours")

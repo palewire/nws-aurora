@@ -49,8 +49,14 @@ jobs:
     strategy:
       matrix:
         python: ['3.9', '3.10', '3.11']
+        os: ['ubuntu-24.04']
+        include:
+          - python: '3.10'
+            os: ubuntu-latest
+          - python: '3.11'
+            os: ubuntu-latest
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -65,7 +71,7 @@ jobs:
 
       - id: pipenv-install
         name: Install Python dependencies
-        run: pipenv install --skip-lock --python `which python`
+        run: pipenv install --skip-lock --python "$(which python)"
         shell: bash
 
       - id: run
@@ -127,4 +133,4 @@ jobs:
           user: __token__
           password: ${{ secrets.PYPI_API_TOKEN }}
           verbose: true
-          verify_metadata: false
+          verify-metadata: false

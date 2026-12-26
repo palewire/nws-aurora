@@ -37,11 +37,11 @@ def get_images(pole):
         if ".jpg" not in a["href"]:
             continue
         href_list.append(
-            dict(
-                url=f"{url}{a['href']}",
-                timestamp=_parse_image_date(a["href"]),
-                pole=pole,
-            )
+            {
+                "url": f"{url}{a['href']}",
+                "timestamp": _parse_image_date(a["href"]),
+                "pole": pole,
+            }
         )
     return href_list
 
@@ -65,12 +65,13 @@ def get_grid():
     j = r.json()
     feature_list = []
     for d in j["coordinates"]:
-        f = Feature(geometry=Point((d[0], d[1])), properties=dict(aurora=d[2]))
+        f = Feature(geometry=Point((d[0], d[1])), properties=dict(aurora=d[2]))  # noqa: C408
         feature_list.append(f)
     fc = FeatureCollection(feature_list)
-    fc["properties"] = dict(
-        observation_time=j["Observation Time"], forecast_time=j["Forecast Time"]
-    )
+    fc["properties"] = {
+        "observation_time": j["Observation Time"],
+        "forecast_time": j["Forecast Time"],
+    }
     return fc
 
 
@@ -88,7 +89,7 @@ def get_forecast():
     row_list = []
     for s in str_list:
         val_list = [v.strip() for v in s.split("    ")]
-        d = dict(
+        d = dict(  # noqa: C408
             observation_time=_parse_forecast_date(val_list[0]),
             forecast_time=_parse_forecast_date(val_list[1]),
             hpi_north=int(val_list[2]),
