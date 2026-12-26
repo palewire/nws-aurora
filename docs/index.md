@@ -10,7 +10,7 @@ Download forecast data for Aurora Borealis and Aurora Australis from the [Nation
 ## Installation
 
 ```bash
-pipenv install nws-aurora
+pip install nws-aurora
 ```
 
 ## Command-line usage
@@ -58,24 +58,30 @@ nws_aurora.forecast()
 
 ## Contributing
 
-Install dependencies for development.
+This project uses [uv](https://docs.astral.sh/uv/). Install dependencies and the pre-commit hooks.
 
 ```bash
-pipenv install --dev
+make install
 ```
 
-Run tests.
+Run the lint, format and type checks.
 
 ```bash
-pipenv run test.py
+make check
+```
+
+Run tests. They download live data from NOAA, so they need a network connection and can fail if the feed is down.
+
+```bash
+make test
 ```
 
 ## Developing the CLI
 
-The command-line interface is implemented using Click and setuptools. To install it locally for development inside your virtual environment, run the following installation command, as prescribed by the [Click documentation](https://click.palletsprojects.com/en/7.x/setuptools/#setuptools-integration).
+The command-line interface is implemented using Click and setuptools. To install it locally for development run the following installation command, as prescribed by the [Click documentation](https://click.palletsprojects.com/en/7.x/setuptools/#setuptools-integration).
 
 ```bash
-pipenv run pip install --editable .
+uv pip install --editable .
 ```
 
 ## Other resources
