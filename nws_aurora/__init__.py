@@ -132,7 +132,10 @@ def get_forecast() -> list[dict[str, str | int]]:
     str_list = t[16:]
     row_list = []
     for s in str_list:
-        val_list = [v.strip() for v in s.split("    ")]
+        val_list = s.split()
+        # NOAA sometimes serves the file while its last line is half written
+        if len(val_list) != 4:
+            continue
         d = dict(  # noqa: C408
             observation_time=_parse_forecast_date(val_list[0]),
             forecast_time=_parse_forecast_date(val_list[1]),
