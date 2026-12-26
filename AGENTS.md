@@ -15,7 +15,6 @@ command-line tool.
 - `docs/`: Sphinx documentation, built by the Documentation workflow.
 - `.github/workflows/continuous-deployment.yaml`: Checks, tests, build and
   the tagged PyPI release.
-- `Pipfile`, `Pipfile.lock`: Old setup files that are no longer used.
 - `Makefile`: Setup and check commands.
 
 ## Setup
